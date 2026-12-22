@@ -1,0 +1,23 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    user: "${UID_MAISON}:${GID_MAISON}"
+    ports:
+      - "8096:8096/tcp"
+      - "7359:7359/udp"
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/jellyfin/config:/config
+      - ${DATA}/jellyfin/cache:/cache
+      - ${DISQUE}/films:/media/films:ro
+      - ${DISQUE}/series:/media/series:ro
+      - ${DISQUE}/musique:/media/musique:ro
+    restart: unless-stopped
+    # Acceleration video : retirez les # si « ls /dev/dri » affiche renderD128,
+    # et remplacez 992 par le numero donne par « getent group render ».
+    # devices:
+    #   - /dev/dri/renderD128:/dev/dri/renderD128
+    # group_add:
+    #   - "992"

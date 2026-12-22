@@ -1,0 +1,14 @@
+services:
+  matter-hub:
+    image: ghcr.io/riddix/home-assistant-matter-hub:latest
+    container_name: matter-hub
+    network_mode: host
+    environment:
+      HAMH_HOME_ASSISTANT_URL: http://${IP_NAS}:8123/
+      HAMH_HOME_ASSISTANT_ACCESS_TOKEN: ${HA_JETON}
+      HAMH_HTTP_PORT: 8482
+      HAMH_HTTP_AUTH_USERNAME: ${MATTERHUB_UTILISATEUR}
+      HAMH_HTTP_AUTH_PASSWORD: ${MATTERHUB_MOT_DE_PASSE}
+    volumes:
+      - ${DATA}/matterhub:/data
+    restart: unless-stopped

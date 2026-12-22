@@ -1,0 +1,59 @@
+services:
+  nextcloud-db:
+    image: mariadb:lts
+    container_name: nextcloud-db
+    command: --transaction-isolation=READ-COMMITTED
+    environment:
+      MYSQL_ROOT_PASSWORD: ${BASE_MOT_DE_PASSE_ROOT}
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: ${BASE_MOT_DE_PASSE}
+    volumes:
+      - ${DATA}/nextcloud/base:/var/lib/mysql
+    networks: [nuage]
+    restart: unless-stopped
+
+  nextcloud-redis:
+    image: redis:alpine
+    container_name: nextcloud-redis
+    networks: [nuage]
+    restart: unless-stopped
+
+  nextcloud:
+    image: nextcloud:stable
+    container_name: nextcloud
+    depends_on: [nextcloud-db, nextcloud-redis]
+    ports:
+      - "127.0.0.1:8088:80"
+    environment: &reglages
+      MYSQL_HOST: nextcloud-db
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: ${BASE_MOT_DE_PASSE}
+      REDIS_HOST: nextcloud-redis
+      NEXTCLOUD_TRUSTED_DOMAINS: ${ADRESSE_NUAGE}
+      OVERWRITEHOST: ${ADRESSE_NUAGE}
+      OVERWRITEPROTOCOL: https
+      OVERWRITECLIURL: https://${ADRESSE_NUAGE}
+      TRUSTED_PROXIES: 172.30.10.0/24
+    volumes: &dossiers
+      - ${DATA}/nextcloud/application:/var/www/html
+      - ${DATA}/nextcloud/fichiers:/var/www/html/data
+    networks: [nuage]
+    restart: unless-stopped
+
+  nextcloud-cron:
+    image: nextcloud:stable
+    container_name: nextcloud-cron
+    entrypoint: /cron.sh
+    depends_on: [nextcloud]
+    environment: *reglages
+    volumes: *dossiers
+    networks: [nuage]
+    restart: unless-stopped
+
+networks:
+  nuage:
+    ipam:
+      config:
+        - subnet: 172.30.10.0/24

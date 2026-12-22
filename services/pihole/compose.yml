@@ -1,0 +1,16 @@
+services:
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    ports:
+      - "${IP_NAS}:53:53/tcp"
+      - "${IP_NAS}:53:53/udp"
+      - "8081:80/tcp"
+    environment:
+      TZ: ${TZ}
+      FTLCONF_webserver_api_password: ${PIHOLE_MOT_DE_PASSE}
+      FTLCONF_dns_listeningMode: "ALL"
+      FTLCONF_dns_upstreams: ${DNS_AMONT}
+    volumes:
+      - ${DATA}/pihole:/etc/pihole
+    restart: unless-stopped

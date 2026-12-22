@@ -1,0 +1,3 @@
+*.env
+!exemple.env
+*.log
