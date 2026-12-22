@@ -1,6 +1,6 @@
 # nas-maison
 
-Les fichiers du livre **« Un vieux PC, un nuage à soi — Fabriquer son NAS maison avec du matériel de récupération »**, de Ian S. Mountain.
+Les fichiers du livre **« Ne jetez pas ce vieux PC ! — Fabriquer son NAS maison avec du matériel de récupération »**, de Ian S. Mountain.
 
 Un vieux PC, OpenMediaVault et quelques services libres : partage de fichiers, sauvegarde, filtrage de la publicité, vidéothèque, maison connectée avec Alexa, accès à distance.
 
